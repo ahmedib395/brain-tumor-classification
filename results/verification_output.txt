@@ -1,0 +1,95 @@
+
+## EfficientNetB0 CM rows=true cols=pred
+ [[235   1   7   0]
+ [  0 296   2   2]
+ [  1   1 244   1]
+ [  1   1   3 259]]
+support [243 300 247 264] expected [243, 300, 247, 264]
+acc recomputed 0.9810  saved 0.9810
+prec [0.9916 0.99   0.9531 0.9885] 
+rec [0.9671 0.9867 0.9879 0.9811] 
+f1 [0.9792 0.9883 0.9702 0.9848]
+macro P 0.9808 R 0.9807 F1 0.9806 saved {'accuracy': 0.981, 'precision_macro': 0.9808, 'recall_macro': 0.9807, 'f1_macro': 0.9806}
+sklearn-style F1 per class from report {'glioma': 0.9792, 'healthy': 0.9883, 'meningioma': 0.9702, 'pituitary': 0.9848}
+tumors predicted healthy (missed): 3 of 754 | tumors predicted healthy per class [1 1 1]
+meningioma->pituitary 1  glioma->meningioma 7  pituitary->meningioma 3
+val acc mean 0.9724 sd(ddof1) 0.0063 sd(ddof0) 0.0056
+test acc mean 0.9687 sd(ddof1) 0.0082 ; sd0 0.0073
+per-fold test [96.58 96.58 98.1  97.15 95.92] val [97.57 96.82 97.99 97.4  96.4 ]
+best val fold 3 test 98.1
+fold1 epochs 23 maxtrain 99.50 lasttrain 99.27 maxval 97.57 minvalloss 0.1012@22 val_at_minloss 97.57 lastval 96.31 overfit_gap_last 2.95
+fold2 epochs 14 maxtrain 99.10 lasttrain 99.10 maxval 96.82 minvalloss 0.1085@10 val_at_minloss 96.82 lastval 95.90 overfit_gap_last 3.20
+fold3 epochs 16 maxtrain 99.16 lasttrain 99.16 maxval 97.99 minvalloss 0.0690@12 val_at_minloss 97.99 lastval 97.15 overfit_gap_last 2.01
+fold4 epochs 20 maxtrain 99.29 lasttrain 99.29 maxval 97.57 minvalloss 0.0763@16 val_at_minloss 97.40 lastval 96.48 overfit_gap_last 2.81
+fold5 epochs 13 maxtrain 98.83 lasttrain 98.83 maxval 96.90 minvalloss 0.0963@9 val_at_minloss 96.40 lastval 95.89 overfit_gap_last 2.93
+probs file check:
+ shape (5, 1054, 4)
+  fold1 predicted counts [241, 297, 227, 289] | sum 1054 | CM col sums (fold3 only): 
+  fold2 predicted counts [246, 293, 243, 272] | sum 1054 | CM col sums (fold3 only): 
+  fold3 predicted counts [237, 299, 256, 262] | sum 1054 | CM col sums (fold3 only): [237, 299, 256, 262]
+  fold4 predicted counts [245, 292, 236, 281] | sum 1054 | CM col sums (fold3 only): 
+  fold5 predicted counts [253, 295, 224, 282] | sum 1054 | CM col sums (fold3 only): 
+  fold3 probs-based acc 0.0000, saved test_acc 0.9810
+  fold3 pred counts vs CM col sums match: True
+experiments:
+ Batch size                             batch_size=16        ep= 11 best=  8 bestval=95.98 lasttr=98.05 lastval=93.38 test=94.88 min=4.1
+ Batch size                             batch_size=32        ep= 13 best= 10 bestval=96.57 lasttr=98.58 lastval=95.14 test=96.20 min=4.4
+ Batch size                             batch_size=64        ep= 13 best= 12 bestval=96.06 lasttr=98.35 lastval=95.31 test=96.20 min=4.5
+ Learning rate (fine-tuning)            lr=0.001             ep= 12 best=  9 bestval=95.56 lasttr=68.50 lastval=28.48 test=95.26 min=4.1
+ Learning rate (fine-tuning)            lr=0.0001            ep= 13 best= 10 bestval=96.57 lasttr=98.58 lastval=95.14 test=96.20 min=4.4
+ Learning rate (fine-tuning)            lr=1e-05             ep= 13 best= 13 bestval=90.62 lasttr=92.71 lastval=90.62 test=91.18 min=4.4
+ Number of epochs (no early stopping)   epochs=3             ep=  6 best=  6 bestval=91.79 lasttr=93.42 lastval=91.79 test=91.75 min=2.2
+ Number of epochs (no early stopping)   epochs=8             ep= 11 best= 10 bestval=96.90 lasttr=97.80 lastval=96.90 test=95.92 min=3.7
+ Number of epochs (no early stopping)   epochs=15            ep= 18 best= 18 bestval=97.32 lasttr=99.12 lastval=97.32 test=97.34 min=6.1
+ Early stopping patience                patience=1           ep= 10 best=  9 bestval=96.65 lasttr=98.18 lastval=93.80 test=96.30 min=3.7
+ Early stopping patience                patience=3           ep= 17 best= 14 bestval=97.32 lasttr=98.93 lastval=96.06 test=96.77 min=5.4
+ Early stopping patience                patience=None        ep= 18 best= 18 bestval=97.32 lasttr=99.12 lastval=97.32 test=97.34 min=6.1
+
+## ResNet50 CM rows=true cols=pred
+ [[240   0   3   0]
+ [  0 297   1   2]
+ [  3   0 234  10]
+ [  1   0   0 263]]
+support [243 300 247 264] expected [243, 300, 247, 264]
+acc recomputed 0.9810  saved 0.9810
+prec [0.9836 1.     0.9832 0.9564] 
+rec [0.9877 0.99   0.9474 0.9962] 
+f1 [0.9856 0.995  0.9649 0.9759]
+macro P 0.9808 R 0.9803 F1 0.9804 saved {'accuracy': 0.981, 'precision_macro': 0.9808, 'recall_macro': 0.9803, 'f1_macro': 0.9804}
+sklearn-style F1 per class from report {'glioma': 0.9856, 'healthy': 0.995, 'meningioma': 0.9649, 'pituitary': 0.9759}
+tumors predicted healthy (missed): 0 of 754 | tumors predicted healthy per class [0 0 0]
+meningioma->pituitary 10  glioma->meningioma 3  pituitary->meningioma 0
+val acc mean 0.9786 sd(ddof1) 0.0035 sd(ddof0) 0.0031
+test acc mean 0.9729 sd(ddof1) 0.0046 ; sd0 0.0041
+per-fold test [97.15 97.06 98.1  96.96 97.15] val [97.57 97.82 98.32 97.49 98.07]
+best val fold 3 test 98.1
+fold1 epochs 21 maxtrain 99.77 lasttrain 99.62 maxval 97.91 minvalloss 0.0674@17 val_at_minloss 97.57 lastval 94.81 overfit_gap_last 4.82
+fold2 epochs 17 maxtrain 99.54 lasttrain 99.50 maxval 97.99 minvalloss 0.0780@13 val_at_minloss 97.82 lastval 97.99 overfit_gap_last 1.51
+fold3 epochs 14 maxtrain 99.14 lasttrain 98.89 maxval 98.32 minvalloss 0.0490@10 val_at_minloss 98.32 lastval 97.57 overfit_gap_last 1.32
+fold4 epochs 11 maxtrain 98.87 lasttrain 98.87 maxval 97.49 minvalloss 0.0747@7 val_at_minloss 97.49 lastval 96.98 overfit_gap_last 1.88
+fold5 epochs 13 maxtrain 99.33 lasttrain 99.33 maxval 98.16 minvalloss 0.0530@9 val_at_minloss 98.07 lastval 98.07 overfit_gap_last 1.26
+probs file check:
+ shape (5, 1054, 4)
+  fold1 predicted counts [237, 305, 236, 276] | sum 1054 | CM col sums (fold3 only): 
+  fold2 predicted counts [243, 288, 238, 285] | sum 1054 | CM col sums (fold3 only): 
+  fold3 predicted counts [244, 297, 238, 275] | sum 1054 | CM col sums (fold3 only): [244, 297, 238, 275]
+  fold4 predicted counts [244, 298, 243, 269] | sum 1054 | CM col sums (fold3 only): 
+  fold5 predicted counts [250, 292, 235, 277] | sum 1054 | CM col sums (fold3 only): 
+  fold3 probs-based acc 0.0000, saved test_acc 0.9810
+  fold3 pred counts vs CM col sums match: True
+experiments:
+ Batch size                             batch_size=16        ep= 12 best=  9 bestval=97.32 lasttr=98.74 lastval=97.32 test=97.06 min=7.7
+ Batch size                             batch_size=32        ep= 10 best=  7 bestval=95.81 lasttr=98.16 lastval=94.97 test=96.49 min=5.9
+ Batch size                             batch_size=64        ep=  7 best=  4 bestval=94.81 lasttr=96.19 lastval=92.88 test=93.83 min=4.2
+ Learning rate (fine-tuning)            lr=0.001             ep= 10 best=  7 bestval=91.12 lasttr=92.92 lastval=87.77 test=91.37 min=5.9
+ Learning rate (fine-tuning)            lr=0.0001            ep= 10 best=  7 bestval=95.81 lasttr=98.16 lastval=94.97 test=96.49 min=5.9
+ Learning rate (fine-tuning)            lr=1e-05             ep= 13 best= 13 bestval=96.90 lasttr=99.10 lastval=96.90 test=96.77 min=7.7
+ Number of epochs (no early stopping)   epochs=3             ep=  6 best=  5 bestval=94.97 lasttr=95.92 lastval=94.97 test=93.36 min=3.5
+ Number of epochs (no early stopping)   epochs=8             ep= 11 best=  9 bestval=96.82 lasttr=98.43 lastval=96.82 test=96.49 min=6.5
+ Number of epochs (no early stopping)   epochs=15            ep= 18 best= 13 bestval=98.16 lasttr=99.43 lastval=98.16 test=97.15 min=10.7
+ Early stopping patience                patience=1           ep=  6 best=  5 bestval=93.38 lasttr=96.36 lastval=92.80 test=93.17 min=3.6
+ Early stopping patience                patience=3           ep=  8 best=  5 bestval=95.06 lasttr=97.42 lastval=94.47 test=96.11 min=4.8
+ Early stopping patience                patience=None        ep= 18 best= 13 bestval=98.16 lasttr=99.43 lastval=98.16 test=97.15 min=10.7
+
+paired t (ResNet-Eff test acc over 5 folds): TtestResult(statistic=np.float64(1.6799278063066632), pvalue=np.float64(0.16826913872781354), df=np.int64(4))
+paired t (val): TtestResult(statistic=np.float64(1.9522312878383354), pvalue=np.float64(0.12264271394038592), df=np.int64(4))
